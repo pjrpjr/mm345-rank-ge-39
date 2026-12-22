@@ -1,0 +1,113 @@
+version: v0.4
+
+project:
+  name: "Lower bound 39 for the tensor rank of 3x4x5 matrix multiplication over every field"
+  description: >-
+    For a field K, the tensor rank R_K(<n,l,m>) is the least number r of products in a
+    bilinear algorithm A * B = sum_{k<r} alpha_k(A) beta_k(B) C_k multiplying an n x l matrix
+    by an l x m matrix over K (alpha_k, beta_k linear forms, C_k fixed matrices). This entry
+    proves in Lean 4.36.0 with Mathlib v4.36.0 that 39 <= R_K(<3,4,5>) for every field K,
+    with no assumption on the characteristic, finiteness, or algebraic closedness of K
+    (including characteristic 2). This improves the previously verified leaps-in-bounds lower
+    bound 34 (Blaeser 1999) by +5 and the previously registered Palomar bound 38
+    (PALOMAR-2026-12-19-000180, Justus42/matmul-rank-n2m) by +1.
+    Proof outline: assume a decomposition of length r <= 38 over the algebraic closure of K.
+    Remove zero terms and normalize via Core/Generic to NormAlgData K 3 3 5 r. Using the
+    conductor spaces M, D, E, T, Z, L (Conductors.lean), we obtain 14 <= d + z, e <= 7,
+    l <= 6, and z <= 13 when Z != 0. Using the lower bound 32 <= R_K(<4,2,5>) over every
+    field from Justus42/matmul-rank-n2m (YangBounds.C425.n425_rank_ge_final), Support.lean
+    and Component.lean establish line_no_test, plane_at_most_two, column_ruling,
+    connected_rank1_bound, and component_growth (2 <= d -> d + 2 <= e). Symmetrizer.lean
+    proves the kernel growth inequality, the S_0 quotient bound (dim T <= 5 when S_0 != 0),
+    the rank-one subspace bound (dim T <= 4 when S_0 = 0 and z >= 10), and eliminates z = 9
+    via cubic pencil singularity (PencilVanishing.lean) and split_flattening. Rank39.lean
+    closes every case z in {0..13}. AsStated.lean and StatementCheck.lean additionally prove
+    LeapsInBounds.MatMulRank.LowerBound 3 4 5 39 over C directly.
+    Prior art notice: unverified prose-only drafts in Justus42/matmul-rank-n2m/erkundung/
+    (Dec 17-18, 2026) state 7m+4 for <4,3,m> (giving 39 at m=5) without Lean code or
+    registration; to our knowledge, this is the first machine-checked Lean 4 proof and first
+    verified/registered bound for R_K(<3,4,5>) >= 39 over every field. The work was carried
+    out with AI assistance under direction of the repository owner; no human mathematician
+    has reviewed the proof.
+  authors:
+    - name: "Pan Jinrun"
+      github: "pjrpjr"
+  responsible_maintainers:
+    - name: "Pan Jinrun"
+      github: "pjrpjr"
+  license: Apache-2.0
+
+classification:
+  arxiv: [cs.CC, math.AG, math.RA]
+  msc2020: [68Q17, 15A69, 14N07]
+
+sources:
+  - title: "First machine-checked Lean 4 proof of R_K(<3,4,5>) >= 39 over every field"
+    type: original-proof
+    relationship: other
+    note: >-
+      First presented and machine-checked in this repository on 2026-12-22 (UTC) in Lean 4.36.0
+      / Mathlib v4.36.0. Self-contained elementary proof (no Segre, Porteous, or profile
+      machine) reusing only YangBounds.C425.n425_rank_ge_final (32 <= R_K(<4,2,5>)) from
+      Justus42/matmul-rank-n2m.
+  - title: "Lower bound 32 <= R_K(<4,2,5>) and unverified erkundung/ prose drafts for <4,3,m>"
+    authors: ["Justus Jeserigk"]
+    type: other
+    id: "https://github.com/Justus42/matmul-rank-n2m/tree/16e2a5a5cad8e26c9f3200e93440660c2e119ca3"
+    relationship: background
+    note: >-
+      Two distinct citations: (1) Verified dependency YangBounds.C425.n425_rank_ge_final
+      (32 <= R_K(<4,2,5>) over every field K, incl. char 2), registered as
+      PALOMAR-2026-12-19-000180 (commit 16e2a5a5cad8e26c9f3200e93440660c2e119ca3).
+      (2) Mandatory prior-art citation to two prose-only exploratory drafts in erkundung/
+      explicitly marked without formal status ("kein formaler Status", no Lean proof, not
+      registered): n43m-n53m-alle-m (erkundung/format-npm/begleitchat-lesenotiz-stapleton-buendelung-potential.md,
+      claiming R_K(<4,3,m>) >= 7m + 4 for m >= 5) and plus-zwei-ohne-geometrie
+      (erkundung/story/chatgpt-dg-aufrufe.md, 2026-12-18). We do not claim the inequality 39
+      was never drafted in prose; we claim the first machine-checked Lean 4 proof over all
+      fields and the first verified bound.
+  - title: "All-field matrix multiplication lower bounds (conductor / symmetrizer framework)"
+    authors: ["Peng", "Wu"]
+    type: other
+    id: "https://github.com/zxcipo753/all-field-matmul-lower-bounds"
+    relationship: background
+    note: "Conductor, symmetrizer, and component growth framework adapted for <3,4,5>."
+  - title: "New lower bounds on tensor rank of (n,2,m) matrix multiplication with GPT-6"
+    authors: ["Jason Yang"]
+    type: paper
+    id: "arXiv:2609.14393"
+    relationship: background
+    note: "Background for the <4,2,5> lower bound dependency formalized in Justus42/matmul-rank-n2m."
+  - title: "Lower bounds for the bilinear complexity of some semisimple algebras"
+    authors: ["Markus Blaeser"]
+    type: paper
+    id: "doi:10.1007/s000370050016"
+    relationship: background
+    note: "Previous leaps-in-bounds verified lower bound lb = 34 for matmul-rank-3-4-5."
+
+related_formalizations:
+  - id: "https://github.com/Justus42/matmul-rank-n2m"
+    relationship: "depends on YangBounds.C425.n425_rank_ge_final (commit 16e2a5a5cad8e26c9f3200e93440660c2e119ca3, PALOMAR-2026-12-19-000180) as a pinned Lake git dependency"
+    note: "Apache-2.0 licensed. Only Mathlib and YangBounds (from subDir lean/) are imported."
+
+automation:
+  methods:
+    - method: agent
+      models: ["gemini-helium-xhigh"]
+      framework: "Antigravity"
+      tool_setup: >-
+        AI agents directed by the repository owner wrote the Lean 4 formalization, packaging
+        files, and checks; all theorems compile under Lean 4.36.0 / Mathlib v4.36.0 with only
+        the standard axioms [propext, Classical.choice, Quot.sound].
+  notes: "No human mathematician has reviewed the prose or Lean proof."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Lean 4.36.0 kernel (Audit.lean #print axioms)"
+    - "Palomar mechanical preflight workflow (GitHub Actions)"
+  notes: >-
+    No human mathematician has reviewed the proof. MM345.rank_three_four_five_ge_39,
+    MatMulRank.rank_three_four_five_ge_39, and MM345.LIB.lowerBound_3_4_5_39 all pass Lean
+    4.36.0 with axioms strictly in [propext, Classical.choice, Quot.sound] and zero sorry,
+    axiom, or native_decide outside the Challenge stub MM345Cert/Challenge.lean.

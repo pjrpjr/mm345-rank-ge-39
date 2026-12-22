@@ -1,0 +1,35 @@
+name = "mm345"
+version = "0.1.0"
+defaultTargets = ["MM345", "MM345Cert", "LeapsInBounds", "AsStated", "StatementCheck", "Audit"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "yang_bounds"
+git = "https://github.com/Justus42/matmul-rank-n2m.git"
+rev = "16e2a5a5cad8e26c9f3200e93440660c2e119ca3"
+subDir = "lean"
+
+[[lean_lib]]
+name = "MM345"
+globs = ["MM345.+"]
+
+[[lean_lib]]
+name = "MM345Cert"
+globs = ["MM345Cert.+"]
+
+[[lean_lib]]
+name = "LeapsInBounds"
+globs = ["LeapsInBounds.+"]
+
+[[lean_lib]]
+name = "AsStated"
+
+[[lean_lib]]
+name = "StatementCheck"
+
+[[lean_lib]]
+name = "Audit"

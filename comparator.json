@@ -1,0 +1,6 @@
+{
+  "challenge_module": "MM345Cert.Challenge",
+  "solution_module": "MM345Cert.Solution",
+  "theorem_names": ["MatMulRank.rank_three_four_five_ge_39"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
